@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <meta name="description" content="基于黄昆《固体物理学》教材的题库应用，包含例题解析和刷题功能">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>固体物理题库</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>固体物理题库</h1>
+        <p>基于黄昆《固体物理学》教材，包含例题解析和刷题功能</p>
+    </header>
+    
+    <nav>
+        <button id="example-mode" class="nav-btn active">例题解析</button>
+        <button id="practice-mode" class="nav-btn">刷题模式</button>
+        <button id="mistakes-btn" class="nav-btn">错题本</button>
+        <button id="recommend-btn" class="nav-btn">智能推荐</button>
+    </nav>
+    
+    <main>
+        <div id="example-content" class="content-section active">
+            <h2>例题解析</h2>
+            <div class="filter-section">
+                <select id="example-chapter">
+                    <option value="all">全部章节</option>
+                    <option value="1">第一章 晶体结构</option>
+                    <option value="2">第二章 固体的结合</option>
+                    <option value="3">第三章 晶格振动与晶体的热学性质</option>
+                    <option value="4">第四章 能带理论</option>
+                    <option value="5">第五章 晶体中电子在电场和磁场中的运动</option>
+                    <option value="6">第六章 半导体晶体</option>
+                </select>
+                <select id="example-difficulty">
+                    <option value="all">全部难度</option>
+                    <option value="easy">基础</option>
+                    <option value="medium">中等</option>
+                    <option value="hard">困难</option>
+                </select>
+                <button id="example-filter">筛选</button>
+            </div>
+
+            <div id="example-list" class="question-list">
+                <!-- 例题列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div id="practice-content" class="content-section">
+            <h2>刷题模式</h2>
+            <div class="filter-section">
+                <select id="practice-chapter">
+                    <option value="all">全部章节</option>
+                    <option value="1">第一章 晶体结构</option>
+                    <option value="2">第二章 固体的结合</option>
+                    <option value="3">第三章 晶格振动与晶体的热学性质</option>
+                    <option value="4">第四章 能带理论</option>
+                    <option value="5">第五章 晶体中电子在电场和磁场中的运动</option>
+                    <option value="6">第六章 半导体晶体</option>
+                </select>
+                <select id="practice-difficulty">
+                    <option value="all">全部难度</option>
+                    <option value="easy">基础</option>
+                    <option value="medium">中等</option>
+                    <option value="hard">困难</option>
+                </select>
+                <button id="start-practice">开始刷题</button>
+            </div>
+            <div id="practice-area" class="practice-area">
+                <!-- 刷题区域将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div id="mistakes-content" class="content-section">
+            <h2>错题本</h2>
+            <div id="mistakes-list" class="question-list">
+                <!-- 错题列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div id="recommend-content" class="content-section">
+            <h2>智能推荐</h2>
+            <p>基于您的答题情况，为您推荐以下题目：</p>
+            <div id="recommend-list" class="question-list">
+                <!-- 推荐题目列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>© 2026 固体物理题库 | 基于黄昆《固体物理学》教材</p>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        // 注册Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(function(registration) {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
